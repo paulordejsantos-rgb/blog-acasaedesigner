@@ -51,6 +51,18 @@
   .post-card h2{color:var(--txt);font-size:19px;margin:0 0 8px;}
   .post-card p{color:var(--muted);font-size:14px;margin:0;}
   footer.site{border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--muted);font-size:12px;}
+
+  .a11y-group{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:999;}
+  .a11y-btn{width:46px;height:46px;background:var(--card);border:2px solid var(--gold);border-radius:8px;color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);transition:background 0.15s,color 0.15s;}
+  .a11y-btn svg{width:22px;height:22px;}
+  .a11y-btn:hover,.a11y-btn:focus-visible{background:var(--gold);color:#000;}
+  .a11y-btn:focus-visible{outline:2px solid var(--txt);outline-offset:2px;}
+  div[vw]{top:auto !important;bottom:230px !important;right:20px !important;transform:none !important;}
+  [vw-access-button]{top:auto !important;bottom:auto !important;right:0 !important;box-shadow:0 0 0 2px var(--gold) !important;}
+  @media (max-width:480px){
+    .a11y-group{right:14px;bottom:16px;}
+    div[vw]{bottom:200px !important;right:14px !important;}
+  }
 </style>
 </head>
 <body>
@@ -93,5 +105,86 @@
   <footer class="site">
     A Casa & Designer — Cardápios digitais para restaurantes. <a href="https://acasaedesigner.com" target="_blank" rel="noopener">acasaedesigner.com</a>
   </footer>
+
+  <!-- Acessibilidade: VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+  <!-- Acessibilidade: narração e navegação -->
+  <div class="a11y-group" role="group" aria-label="Recursos de acessibilidade">
+    <button type="button" class="a11y-btn" id="tts-toggle" aria-label="Ouvir este conteúdo" title="Ouvir este conteúdo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+    </button>
+    <button type="button" class="a11y-btn" id="scroll-top" aria-label="Ir para o topo da página" title="Ir para o topo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button type="button" class="a11y-btn" id="scroll-bottom" aria-label="Ir para o final da página" title="Ir para o final">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <script>
+  (function(){
+    var topBtn = document.getElementById('scroll-top');
+    var bottomBtn = document.getElementById('scroll-bottom');
+    if(topBtn) topBtn.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    if(bottomBtn) bottomBtn.addEventListener('click', function(){
+      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+    });
+
+    var ttsBtn = document.getElementById('tts-toggle');
+    if(!ttsBtn) return;
+    var synth = window.speechSynthesis;
+    var iconPlay = ttsBtn.innerHTML;
+    var iconPause = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>';
+
+    function setPlaying(isPlaying){
+      ttsBtn.innerHTML = isPlaying ? iconPause : iconPlay;
+      var label = isPlaying ? 'Pausar narração' : 'Ouvir este conteúdo';
+      ttsBtn.setAttribute('aria-label', label);
+      ttsBtn.title = label;
+    }
+
+    ttsBtn.addEventListener('click', function(){
+      if(!synth){
+        alert('Seu navegador não suporta narração por voz.');
+        return;
+      }
+      if(synth.speaking && !synth.paused){
+        synth.pause();
+        setPlaying(false);
+        return;
+      }
+      if(synth.paused){
+        synth.resume();
+        setPlaying(true);
+        return;
+      }
+      var target = document.querySelector('.post-body') || document.querySelector('.wrap') || document.body;
+      var text = target.innerText.trim();
+      if(!text) return;
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pt-BR';
+      utterance.rate = 1;
+      utterance.onend = function(){ setPlaying(false); };
+      utterance.onerror = function(){ setPlaying(false); };
+      synth.cancel();
+      synth.speak(utterance);
+      setPlaying(true);
+    });
+
+    window.addEventListener('beforeunload', function(){
+      if(synth) synth.cancel();
+    });
+  })();
+  </script>
 </body>
 </html>
