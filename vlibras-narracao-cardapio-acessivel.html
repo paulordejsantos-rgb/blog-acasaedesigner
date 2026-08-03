@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLibras e narração por voz no cardápio digital — Blog A Casa & Designer</title>
+<meta name="description" content="VLibras e narração por voz de fábrica: veja como a acessibilidade de verdade no cardápio digital amplia seu público e diferencia seu restaurante.">
+<meta property="og:title" content="VLibras e narração por voz no cardápio digital — Blog A Casa & Designer">
+<meta property="og:description" content="VLibras e narração por voz de fábrica: veja como a acessibilidade de verdade no cardápio digital amplia seu público e diferencia seu restaurante.">
+<meta property="og:image" content="https://blog.acasaedesigner.com/assets/images/og-1200x630.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="A Casa & Designer">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="assets/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/images/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ACD Blog">
+
+<style>
+  :root{
+    --bg:#0d0d0d; --card:#161616; --border:#2a2a2a; --gold:#C9A84C;
+    --txt:#F0EDE8; --muted:#999;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.65;}
+  a{color:var(--gold);}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(13,13,13,0.92);backdrop-filter:blur(6px);z-index:10;flex-wrap:wrap;gap:10px;}
+  header.top a.logo{color:var(--gold);font-weight:800;font-size:18px;text-decoration:none;letter-spacing:0.02em;}
+  header.top nav a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:18px;}
+  header.top nav a:hover{color:var(--gold);}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px;}
+  .eyebrow{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:0.12em;font-weight:700;margin-bottom:10px;}
+  h1{font-size:32px;line-height:1.25;margin:0 0 14px;color:var(--txt);}
+  .meta{color:var(--muted);font-size:13px;margin-bottom:32px;}
+  .post-body p{font-size:16px;color:#DCD8D0;margin:0 0 18px;}
+  .post-body h2{font-size:21px;color:var(--gold);margin:36px 0 12px;}
+  .post-body ul{padding-left:20px;margin:0 0 18px;}
+  .post-body li{font-size:15px;color:#DCD8D0;margin-bottom:8px;}
+  .post-body strong{color:var(--txt);}
+  table.precos{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14px;}
+  table.precos th, table.precos td{border:1px solid var(--border);padding:10px 12px;text-align:left;}
+  table.precos th{background:var(--card);color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:0.03em;}
+  table.precos td.check{text-align:center;color:var(--gold);}
+  .cta-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;text-align:center;margin-top:44px;}
+  .cta-box h3{color:var(--gold);margin:0 0 8px;font-size:18px;}
+  .cta-box p{color:var(--muted);font-size:14px;margin:0 0 18px;}
+  .btn-cta{display:inline-block;background:var(--gold);color:#000;font-weight:700;padding:12px 26px;border-radius:10px;text-decoration:none;font-size:14px;}
+  .back-link{display:inline-block;margin-bottom:24px;color:var(--muted);text-decoration:none;font-size:13px;}
+  .back-link:hover{color:var(--gold);}
+
+  .hero{padding:56px 24px 40px;text-align:center;border-bottom:1px solid var(--border);}
+  .hero h1{font-size:34px;max-width:600px;margin:0 auto 12px;}
+  .hero p{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto;}
+  .posts-list{display:flex;flex-direction:column;gap:16px;}
+  .post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-decoration:none;display:block;transition:border-color 0.15s;}
+  .post-card:hover{border-color:var(--gold);}
+  .post-card .tag{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;margin-bottom:8px;}
+  .post-card h2{color:var(--txt);font-size:19px;margin:0 0 8px;}
+  .post-card p{color:var(--muted);font-size:14px;margin:0;}
+  footer.site{border-top:1px solid var(--border);padding:28px 24px;text-align:center;color:var(--muted);font-size:12px;}
+
+  .a11y-group{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:999;}
+  .a11y-btn{width:46px;height:46px;background:var(--card);border:2px solid var(--gold);border-radius:8px;color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 10px rgba(0,0,0,0.4);transition:background 0.15s,color 0.15s;}
+  .a11y-btn svg{width:22px;height:22px;}
+  .a11y-btn:hover,.a11y-btn:focus-visible{background:var(--gold);color:#000;}
+  .a11y-btn:focus-visible{outline:2px solid var(--txt);outline-offset:2px;}
+  div[vw]{top:auto !important;bottom:230px !important;right:20px !important;transform:none !important;}
+  [vw-access-button]{top:auto !important;bottom:auto !important;right:0 !important;box-shadow:0 0 0 2px var(--gold) !important;}
+  @media (max-width:480px){
+    .a11y-group{right:14px;bottom:16px;}
+    div[vw]{bottom:200px !important;right:14px !important;}
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="index.html">A Casa & Designer · Blog</a>
+    <nav>
+      <a href="https://acasaedesigner.com" target="_blank" rel="noopener">Site principal</a>
+      <a href="https://wa.me/5521990980965" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <a class="back-link" href="index.html">&larr; Voltar para o blog</a>
+    <div class="eyebrow">Acessibilidade</div>
+    <h1>VLibras e narração por voz: a acessibilidade que faz seu cardápio digital se destacar</h1>
+    <div class="meta">A Casa & Designer</div>
+    <div class="post-body">
+      <p>Todo restaurante quer um cardápio bonito. Poucos param pra pensar se aquele cardápio dá conta de atender <strong>todo mundo</strong> que entra pela porta.</p>
+
+      <p>No Brasil, mais de 24 milhões de pessoas têm algum tipo de deficiência, segundo o IBGE. Uma boa parte delas é surda, tem baixa visão ou dificuldade de leitura. Pra esse público, um cardápio impresso em letra miúda — ou até um cardápio digital comum, sem nenhum recurso extra — é uma barreira silenciosa. A pessoa não reclama, só não volta.</p>
+
+      <h2>O que muda com acessibilidade de verdade</h2>
+      <p>O Cardápio Digital Inclusivo (ACD) foi pensado pra resolver isso desde o início, com dois recursos que a maioria dos concorrentes simplesmente não oferece:</p>
+
+      <p><strong>VLibras — Libras automática</strong><br>
+      O cliente surdo ativa o widget e vê um intérprete virtual traduzindo o cardápio pra Língua Brasileira de Sinais em tempo real. Sem precisar de garçom bilíngue, sem constrangimento, sem esperar alguém disponível pra ajudar.</p>
+
+      <p><strong>Narração por voz</strong><br>
+      Um botão simples lê o cardápio em voz alta, em português. Ajuda clientes com baixa visão, pessoas com dificuldade de leitura, idosos — e também quem só quer ouvir o cardápio enquanto decide, sem precisar ficar rolando a tela.</p>
+
+      <p>Os dois recursos ficam sempre visíveis, funcionam em qualquer celular, e não exigem que o cliente baixe nada.</p>
+
+      <h2>Por que isso importa pro seu negócio (além do óbvio)</h2>
+      <p>Acessibilidade não é só sobre fazer a coisa certa — embora já seria motivo suficiente. Ela também:</p>
+      <ul>
+        <li><strong>Amplia seu público real.</strong> Cliente que se sente bem atendido volta e indica. Cliente que se sente ignorado, não.</li>
+        <li><strong>Diferencia você da concorrência.</strong> Poucos restaurantes na sua região provavelmente oferecem isso. É um argumento de venda que se conta sozinho.</li>
+        <li><strong>Reduz a dependência do garçom.</strong> Menos interrupções, menos "pode repetir?", atendimento mais fluido pra todo mundo — não só pra quem precisa dos recursos de acessibilidade.</li>
+        <li><strong>Fortalece a imagem do estabelecimento.</strong> Mostra que o dono se importa com detalhes, e isso aparece em avaliações, comentários e boca a boca.</li>
+      </ul>
+
+      <h2>Não é um recurso "a mais", é parte do produto</h2>
+      <p>Diferente de plataformas que tratam acessibilidade como um plugin caro ou uma funcionalidade premium à parte, no ACD ela vem de fábrica em todos os planos. A ideia é simples: um cardápio que só uma parte dos seus clientes consegue usar bem não está fazendo o trabalho completo.</p>
+
+      <p>Se você já tem ou está pensando em ter um cardápio digital, vale a pergunta: ele realmente atende quem entra no seu restaurante — todo mundo, sem exceção?</p>
+    </div>
+
+    <div class="cta-box">
+      <h3>Quer ver como fica na prática?</h3>
+      <p>Fale com a gente no WhatsApp e a gente mostra o cardápio com VLibras e narração ativados ao vivo.</p>
+      <a class="btn-cta" href="https://wa.me/5521990980965" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+
+  <footer class="site">
+    A Casa & Designer — Cardápios digitais para restaurantes. <a href="https://acasaedesigner.com" target="_blank" rel="noopener">acasaedesigner.com</a>
+  </footer>
+
+  <!-- Acessibilidade: VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
+  <!-- Acessibilidade: narração e navegação -->
+  <div class="a11y-group" role="group" aria-label="Recursos de acessibilidade">
+    <button type="button" class="a11y-btn" id="tts-toggle" aria-label="Ouvir este conteúdo" title="Ouvir este conteúdo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+    </button>
+    <button type="button" class="a11y-btn" id="scroll-top" aria-label="Ir para o topo da página" title="Ir para o topo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button type="button" class="a11y-btn" id="scroll-bottom" aria-label="Ir para o final da página" title="Ir para o final">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+
+  <script>
+  (function(){
+    var topBtn = document.getElementById('scroll-top');
+    var bottomBtn = document.getElementById('scroll-bottom');
+    if(topBtn) topBtn.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    if(bottomBtn) bottomBtn.addEventListener('click', function(){
+      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+    });
+
+    var ttsBtn = document.getElementById('tts-toggle');
+    if(!ttsBtn) return;
+    var synth = window.speechSynthesis;
+    var iconPlay = ttsBtn.innerHTML;
+    var iconPause = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>';
+
+    function setPlaying(isPlaying){
+      ttsBtn.innerHTML = isPlaying ? iconPause : iconPlay;
+      var label = isPlaying ? 'Pausar narração' : 'Ouvir este conteúdo';
+      ttsBtn.setAttribute('aria-label', label);
+      ttsBtn.title = label;
+    }
+
+    ttsBtn.addEventListener('click', function(){
+      if(!synth){
+        alert('Seu navegador não suporta narração por voz.');
+        return;
+      }
+      if(synth.speaking && !synth.paused){
+        synth.pause();
+        setPlaying(false);
+        return;
+      }
+      if(synth.paused){
+        synth.resume();
+        setPlaying(true);
+        return;
+      }
+      var target = document.querySelector('.post-body') || document.querySelector('.wrap') || document.body;
+      var text = target.innerText.trim();
+      if(!text) return;
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'pt-BR';
+      utterance.rate = 1;
+      utterance.onend = function(){ setPlaying(false); };
+      utterance.onerror = function(){ setPlaying(false); };
+      synth.cancel();
+      synth.speak(utterance);
+      setPlaying(true);
+    });
+
+    window.addEventListener('beforeunload', function(){
+      if(synth) synth.cancel();
+    });
+  })();
+  </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(err){
+        console.warn('Falha ao registrar service worker:', err);
+      });
+    });
+  }
+  </script>
+</body>
+</html>
